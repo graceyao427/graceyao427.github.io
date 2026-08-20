@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grace Yao</title>
+<meta name="description" content="Grace Yao — Computation & Neural Systems @ Caltech. Building AI for healthcare — machine learning, computer vision & neural systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* ---------- tokens ---------- */
+:root{
+  --orange:#FF6C0C;        /* Caltech orange */
+  --orange-deep:#C94F00;
+  --orange-soft:rgba(255,108,12,.12);
+  --bg:#FAF7F2;
+  --bg-2:#F1ECE4;
+  --surface:#FFFFFF;
+  --ink:#1B1712;
+  --ink-2:#4A423A;
+  --ink-3:#8A7F73;
+  --line:#E3DBCF;
+  --grid:rgba(27,23,18,.06);
+  --shadow:0 10px 30px rgba(60,35,10,.10);
+  --radius:6px;
+  --font-display:"Chakra Petch",system-ui,sans-serif;
+  --font-body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+
+
+/* ---------- base ---------- */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);color:var(--ink);background:var(--bg);
+  line-height:1.6;-webkit-font-smoothing:antialiased;
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-display);line-height:1.1;text-wrap:balance}
+.mono{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+.section-head{display:flex;align-items:baseline;gap:18px;margin-bottom:48px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:600}
+.section-head .mono::before{content:"// ";color:var(--orange)}
+.placeholder{color:var(--ink-3);font-style:italic}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);
+  background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line);
+}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{font-family:var(--font-display);font-weight:700;letter-spacing:.02em}
+.brand span{color:var(--orange)}
+.links{display:flex;gap:6px;align-items:center}
+.links a{font-family:var(--font-mono);font-size:.8rem;padding:6px 10px;border-radius:4px;color:var(--ink-2);position:relative;transition:color .2s}
+.links a::after{content:"";position:absolute;left:10px;right:10px;bottom:2px;height:2px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.links a:hover,.links a.active{color:var(--ink)}
+.links a.active::after{transform:scaleX(1)}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--orange);width:0}
+@media (max-width:640px){.links a{padding:6px 6px;font-size:.72rem}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:calc(100vh - 60px);display:flex;align-items:center;overflow:hidden;padding:80px 0}
+#lattice{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
+.hero .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 var(--orange);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,108,12,.5)}70%{box-shadow:0 0 0 12px rgba(255,108,12,0)}100%{box-shadow:0 0 0 0 rgba(255,108,12,0)}}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:700;letter-spacing:-.01em;margin-bottom:18px}
+.hero h1 .accent{color:var(--orange)}
+.tagline{font-size:clamp(1.05rem,2vw,1.35rem);color:var(--ink-2);max-width:34em;margin-bottom:12px}
+.rotator{font-family:var(--font-mono);color:var(--orange-deep);font-size:1rem;min-height:1.6em;margin-bottom:34px}
+.rotator .caret{display:inline-block;width:.6ch;background:var(--orange);height:1em;vertical-align:-.15em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.socials{display:flex;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.8rem;padding:9px 14px;border:1px solid var(--line);border-radius:4px;background:var(--surface);transition:transform .2s,border-color .2s,background .2s;cursor:pointer;color:var(--ink)}
+.chip:hover{transform:translateY(-2px);border-color:var(--orange);background:var(--orange-soft)}
+.chip svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hero-photo{aspect-ratio:4/5;border:1px solid var(--orange);border-radius:var(--radius);overflow:hidden;background:var(--surface);position:relative;transform:rotate(-1.5deg);transition:transform .4s}
+.hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:58% 50%}
+.hero-photo:hover{transform:rotate(0)}
+.hero-photo .corner{position:absolute;width:14px;height:14px;border:2px solid var(--orange);z-index:1}
+.hero-photo .c1{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.hero-photo .c2{top:-2px;right:-2px;border-left:0;border-bottom:0}
+.hero-photo .c3{bottom:-2px;left:-2px;border-right:0;border-top:0}
+.hero-photo .c4{bottom:-2px;right:-2px;border-left:0;border-top:0}
+@media (max-width:820px){.hero .wrap{grid-template-columns:1fr}.hero-photo{max-width:320px;transform:none}}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- projects ---------- */
+.projects{background:var(--bg-2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;
+  position:relative;transition:transform .25s,box-shadow .25s,border-color .25s;transform-style:preserve-3d;
+  display:flex;flex-direction:column;gap:12px;
+}
+.card::before{content:"";position:absolute;inset:0;border-radius:var(--radius);background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),var(--orange-soft),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:var(--orange);box-shadow:var(--shadow)}
+.card:hover::before{opacity:1}
+.card .idx{font-family:var(--font-mono);color:var(--orange);font-size:.8rem}
+.card h3{font-size:1.35rem;font-weight:600}
+.card p{color:var(--ink-2);font-size:.95rem;flex:1}
+.card .badge{position:absolute;top:18px;right:18px;font-family:var(--font-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:3px;background:var(--orange);color:#fff}
+.card .cta{font-family:var(--font-mono);font-size:.8rem;color:var(--orange-deep);display:inline-flex;gap:6px;align-items:center}
+.card .cta::after{content:"→";transition:transform .2s}
+.card:hover .cta::after{transform:translateX(4px)}
+
+/* ---------- publications ---------- */
+.pubs{display:flex;flex-direction:column}
+.pub{display:grid;grid-template-columns:110px 1fr auto;gap:22px;padding:22px 0;border-top:1px solid var(--line);align-items:start;transition:background .2s}
+.pub:last-child{border-bottom:1px solid var(--line)}
+.pub:hover{background:linear-gradient(90deg,var(--orange-soft),transparent)}
+.pub .venue{font-family:var(--font-mono);font-size:.78rem;color:var(--orange-deep);padding-top:3px}
+.pub h3{font-size:1.1rem;font-weight:600;font-family:var(--font-body)}
+.pub .authors{color:var(--ink-3);font-size:.9rem;margin-top:4px}
+.pub .authors b{color:var(--ink);font-weight:600}
+.pub .lnks{display:flex;gap:8px}
+.pub .lnks a{font-family:var(--font-mono);font-size:.74rem;padding:5px 10px;border:1px solid var(--line);border-radius:3px;transition:all .2s}
+.pub .lnks a:hover{border-color:var(--orange);color:var(--orange-deep)}
+@media (max-width:640px){.pub{grid-template-columns:1fr}}
+
+/* ---------- path ---------- */
+.path{background:var(--bg-2)}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin-bottom:40px;background:var(--surface)}
+.tabs button{font-family:var(--font-mono);font-size:.8rem;padding:9px 18px;background:none;border:0;color:var(--ink-2);cursor:pointer;transition:all .2s;letter-spacing:.05em}
+.tabs button.on{background:var(--orange);color:#fff}
+.tabs button:not(.on):hover{background:var(--orange-soft)}
+.timeline{position:relative;padding-left:32px;display:none;flex-direction:column;gap:32px}
+.timeline.on{display:flex}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:1px;background:var(--line)}
+.tl{position:relative}
+.tl::before{content:"";position:absolute;left:-29px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--bg-2);border:2px solid var(--orange);transition:background .2s,transform .2s}
+.tl:hover::before{background:var(--orange);transform:scale(1.3)}
+.tl .when{font-family:var(--font-mono);font-size:.76rem;color:var(--ink-3);letter-spacing:.06em}
+.tl h3{font-size:1.15rem;font-weight:600;margin:4px 0 2px}
+.tl .org{color:var(--orange-deep);font-weight:500;font-size:.95rem}
+.tl p{color:var(--ink-2);font-size:.93rem;max-width:60ch;margin-top:6px}
+
+/* ---------- life ---------- */
+.life-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.tile{position:relative;aspect-ratio:1;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface);cursor:pointer;display:grid;place-items:center;isolation:isolate}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile .cap{position:absolute;inset:auto 0 0 0;padding:16px;background:linear-gradient(transparent,rgba(20,12,4,.85));color:#fff;transform:translateY(100%);transition:transform .3s;z-index:2}
+.tile .cap h3{font-size:1.05rem}
+.tile .cap p{font-size:.82rem;opacity:.85}
+.tile:hover .cap,.tile:focus-within .cap{transform:none}
+.tile::after{content:"";position:absolute;inset:0;background:var(--orange);opacity:0;mix-blend-mode:multiply;transition:opacity .3s;z-index:1}
+.tile:hover::after{opacity:.35}
+
+/* ---------- footer ---------- */
+footer{padding:96px 0 40px;text-align:center;border-top:1px solid var(--line);background:var(--bg-2)}
+footer h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:600;margin-bottom:14px}
+footer p{color:var(--ink-2);max-width:44em;margin:0 auto 28px}
+footer .big{font-family:var(--font-display);font-size:clamp(1.1rem,2.5vw,1.5rem);color:var(--orange);display:inline-block;border-bottom:2px solid var(--orange);transition:letter-spacing .2s}
+footer .big:hover{letter-spacing:.04em}
+footer .copy{margin-top:56px;font-family:var(--font-mono);font-size:.74rem;color:var(--ink-3)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font-family:var(--font-mono);font-size:.78rem;padding:10px 16px;border-radius:4px;opacity:0;transition:all .3s;pointer-events:none;z-index:99}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#hello">Minghui <span>Grace</span> Yao</a>
+    <div class="links">
+      <a href="#hello">hello</a>
+      <a href="#projects">projects</a>
+      <a href="#path">path</a>
+      <a href="#service">service</a>
+    </div>
+  </div>
+  <div class="progress" id="progress"></div>
+</nav>
+
+<!-- ============ HELLO ============ -->
+<header class="hero" id="hello">
+  <canvas id="lattice" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="eyebrow"><span class="dot"></span><span class="mono">Computation &amp; Neural Systems @ Caltech · Class of 2030</span></div>
+      <h1>Hi, I'm <span class="accent">Grace</span>.</h1>
+      <p class="tagline">Building AI for healthcare. Researching machine learning, computer vision &amp; bioinformatics.</p>
+      <div class="rotator" aria-live="polite"><span id="rot"></span><span class="caret"></span></div>
+      <div class="socials">
+        <a class="chip" href="mailto:grace@caltech.edu"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>email</a>
+        <a class="chip" href="https://www.linkedin.com/in/minghui-yao" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>linkedin</a>
+        <button class="chip" id="copy-email" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>copy email</button>
+      </div>
+    </div>
+    <div class="hero-photo">
+      <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+      <img src="photos/portrait.jpg" alt="Grace Yao at the coast in a Caltech hoodie">
+    </div>
+  </div>
+</header>
+
+<!-- ============ PROJECTS & PAPERS ============ -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="mono">projects</span><h2>Papers &amp; Research</h2></div>
+    <div class="grid">
+      <article class="card reveal">
+        <span class="badge">BMES 2025</span>
+        <span class="idx">01</span>
+        <h3>Simulating Brain Volumetric Changes</h3>
+        <p>Conditional GANs that simulate subject-specific brain volumetric changes associated with Autism Spectrum Disorder using only cross-sectional data. First-authored abstract presented at the 2025 Biomedical Engineering Society Conference.</p>
+        <a class="cta" target="_blank" rel="noopener" href="https://figshare.com/articles/poster/Analysis_of_Brain_Regional_Volumetric_Changes_in_Autism_Spectrum_Disorder_Using_Generative_Adversarial_Networks/30356689/1">conference proceedings</a>
+      </article>
+      <article class="card reveal">
+        <span class="badge">BMES 2025</span>
+        <span class="idx">02</span>
+        <h3>Analyzing Calcium Response in Alzheimer's Cells</h3>
+        <p>Quantified calcium response to injury in Alzheimer's Disease cells after laser-induced shockwaves, including effects of the MK-801 drug. Authored abstract and presented poster at the 2025 Biomedical Engineering Society Conference.</p>
+        <a class="cta" target="_blank" rel="noopener" href="https://figshare.com/articles/poster/Calcium_Response_to_Injury_in_Alzheimer_s_Disease_Cells_Treated_with_MK-801_Drug/30340342/1">conference proceedings</a>
+      </article>
+      <article class="card reveal">
+        <span class="badge">ICBES 2025</span>
+        <span class="idx">03</span>
+        <h3>Predicting Parkinson's Progression</h3>
+        <p>Machine learning models that predict Parkinson's Disease progression from speech biomarkers with clinically useful accuracy. First-authored extended abstract presented at the 2025 International Conference on Biomedical Engineering &amp; Systems.</p>
+        <a class="cta" target="_blank" rel="noopener" href="https://www.avestia.com/EECSS2025_Proceedings/files/paper/ICBES/ICBES_170.pdf">conference proceedings</a>
+      </article>
+      <article class="card reveal">
+        <span class="badge">2&times; 1st place</span>
+        <span class="idx">04</span>
+        <h3>Invasive Plant Identification AI</h3>
+        <p>Convolutional neural networks that identify California's most invasive plant species with 94% accuracy, powering Project ARISE's volunteer mobile app. First-authored paper published by the 2025 International Conference on Machine Vision &amp; Machine Learning, won 1st place at the 2024 Greater San Diego Science &amp; Engineering Fair and Cal-IPC Symposium.</p>
+        <a class="cta" target="_blank" rel="noopener" href="https://www.avestia.com/EECSS2025_Proceedings/files/paper/MVML/MVML_137.pdf">conference proceedings</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PATH ============ -->
+<section class="path" id="path">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="mono">path</span><h2>Where I've been</h2></div>
+    <div class="tabs reveal" role="tablist">
+      <button class="on" role="tab" data-tab="exp">experience</button>
+      <button role="tab" data-tab="edu">education</button>
+    </div>
+    <div class="timeline on" id="tab-exp">
+      <div class="tl reveal"><span class="when">Jul 2025 — Oct 2025</span><h3>Research Intern</h3><div class="org">Venkataraman Lab, Boston University RISE</div><p>Developed conditional GANs to simulate subject-specific brain volumetric changes in Autism Spectrum Disorder from cross-sectional data.</p></div>
+      <div class="tl reveal"><span class="when">Dec 2024 — Oct 2025</span><h3>Lead Research Intern</h3><div class="org">Gomez-Godinez Lab, UC San Diego</div><p>Quantified calcium response to injury in Alzheimer's Disease cells after laser-induced shockwaves, and mentored 3 underclassmen in MK-801 drug testing and MATLAB analysis.</p></div>
+      <div class="tl reveal"><span class="when">Jul 2024 — Sep 2025</span><h3>Researcher</h3><div class="org">Alwan Lab, COSMOS @ UC Los Angeles</div><p>Built machine learning models that predict Parkinson's Disease progression from speech biomarkers with clinically useful accuracy.</p></div>
+      <div class="tl reveal"><span class="when">May 2024 — Jul 2025</span><h3>Summer Research Intern</h3><div class="org">Ruby Lab, California Institute of Technology</div><p>Elucidated the biological function of an opsin protein in Squid-Vibrio symbiosis using microinjections, CRISPR-Cas9 gene deletion, qRT-PCR, and competitive bacterial co-colonization.</p></div>
+    </div>
+    <div class="timeline" id="tab-edu">
+      <div class="tl reveal"><span class="when">2026 — 2030</span><h3>B.S. Computation &amp; Neural Systems<br>B.S. Business, Economics, &amp; Management</h3><div class="org">California Institute of Technology, Pasadena, CA</div><p>Activities: Integrated Core.</p></div>
+      <div class="tl reveal"><span class="when">2022 — 2026</span><h3>The Bishop's School</h3><div class="org">La Jolla, CA</div><p>Activities: Project ARISE (AI-assisted Removal of Invasive Species for Environmental restoration; co-founder), Model United Nations (Secretariat leader), Varsity Speech and Debate, Quanta Science Magazine (editor + writer), Cum Laude Society.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY SERVICE ============ -->
+<section id="service">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="mono">community service</span><h2>Giving back</h2></div>
+    <div class="life-grid">
+      <div class="tile reveal" tabindex="0"><img src="photos/service-arise.jpg" alt="Project ARISE volunteers removing invasive plants"><div class="cap"><h3>Co-founder, Project ARISE</h3><p>Led 100+ volunteers to remove 25k+ lbs of invasive plants across California, T&uuml;rkiye, Tunisia, Panama &amp; Cameroon using AI mobile app, winning $12k+ in grants.</p></div></div>
+      <div class="tile reveal" tabindex="0"><img src="photos/service-hpr.jpg" alt="House of Pacific Relations Queens &amp; House of China"><div class="cap"><h3>President, HPR Queens &amp; House of China</h3><p>Led intercultural learning with 70+ girls from 20+ nations, reaching 350k+ people and raising $25k+ annually.</p></div></div>
+      <div class="tile reveal" tabindex="0"><img src="photos/service-music.jpg" alt="Performing violin for patients with Melodies for Remedies"><div class="cap"><h3>Pianist &amp; Violinist, Melodies for Remedies</h3><p>Performed for 200+ patients at senior homes and hospitals as noninvasive music therapy.</p></div></div>
+    </div>
+    <p class="mono reveal" style="margin-top:28px">350k+ people reached &middot; 200+ patients served &middot; 25k+ lbs of invasive plants removed</p>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact">
+  <div class="wrap reveal">
+    <span class="mono">contact</span>
+    <h2>Let's build something.</h2>
+    <p>Open to research collaborations, internships, and conversations about AI for healthcare, computer vision, and neural systems.</p>
+    <a class="big" href="mailto:grace@caltech.edu">grace@caltech.edu</a>
+    <div class="copy">© <span id="year"></span> Minghui Grace Yao · Pasadena, CA</div>
+  </div>
+</footer>
+
+<div class="toast" id="toast">copied to clipboard</div>
+
+<script>
+/* ---------- year ---------- */
+document.getElementById('year').textContent=new Date().getFullYear();
+
+/* ---------- typewriter rotator ---------- */
+const phrases=['currently: CNS @ Caltech','researching: ML for brain health','building: computer vision models','training: neural networks'];
+const rot=document.getElementById('rot');let pi=0,ci=0,del=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function type(){
+  const p=phrases[pi];
+  rot.textContent=p.slice(0,ci);
+  if(!del&&ci<p.length){ci++;setTimeout(type,45)}
+  else if(!del){del=true;setTimeout(type,1600)}
+  else if(ci>0){ci--;setTimeout(type,22)}
+  else{del=false;pi=(pi+1)%phrases.length;setTimeout(type,300)}
+}
+if(reduce)rot.textContent=phrases[0];else type();
+
+/* ---------- copy email ---------- */
+document.getElementById('copy-email').addEventListener('click',()=>{
+  navigator.clipboard?.writeText('grace@caltech.edu');
+  const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1600);
+});
+
+/* ---------- scroll: progress + active nav + reveal ---------- */
+const prog=document.getElementById('progress'),navLinks=[...document.querySelectorAll('.links a')];
+const secs=navLinks.map(a=>document.querySelector(a.getAttribute('href')));
+addEventListener('scroll',()=>{
+  const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  let cur=0;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=140)cur=i});
+  navLinks.forEach((a,i)=>a.classList.toggle('active',i===cur));
+},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ---------- card tilt + spotlight ---------- */
+document.querySelectorAll('.card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+    c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+    if(!reduce)c.style.transform=`perspective(800px) rotateX(${(y/r.height-.5)*-6}deg) rotateY(${(x/r.width-.5)*6}deg) translateY(-3px)`;
+  });
+  c.addEventListener('mouseleave',()=>c.style.transform='');
+});
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  document.querySelectorAll('.timeline').forEach(t=>t.classList.remove('on'));
+  const t=document.getElementById('tab-'+b.dataset.tab);t.classList.add('on');
+  t.querySelectorAll('.reveal').forEach(el=>{el.classList.add('in')});
+}));
+
+/* ---------- hero: interactive neural network ---------- */
+(()=>{
+  const cv=document.getElementById('lattice'),ctx=cv.getContext('2d');
+  const dpr=Math.min(devicePixelRatio||1,2);
+  let W,H,neurons=[],edges=[],pulses=[],mouse={x:-1e4,y:-1e4},t=0;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function build(){
+    W=cv.width=cv.offsetWidth*dpr;H=cv.height=cv.offsetHeight*dpr;
+    const n=Math.min(90,Math.floor(W*H/(dpr*dpr)/16000));
+    neurons=Array.from({length:n},()=>({x:rnd(0,W),y:rnd(0,H),r:rnd(2.2,4.2)*dpr,ox:0,oy:0,ph:rnd(0,6.28),sp:rnd(.3,.8),act:0,last:0}));
+    // connect each neuron to its 2–4 nearest neighbours (dendrite-like local wiring)
+    edges=[];const seen=new Set();
+    neurons.forEach((a,i)=>{
+      const nb=neurons.map((b,j)=>({j,d:Math.hypot(a.x-b.x,a.y-b.y)})).filter(o=>o.j!==i).sort((p,q)=>p.d-q.d).slice(0,2+Math.floor(Math.random()*3));
+      nb.forEach(o=>{const k=i<o.j?i+'-'+o.j:o.j+'-'+i;if(seen.has(k))return;seen.add(k);
+        const b=neurons[o.j];edges.push({a:i,b:o.j,cx:(a.x+b.x)/2+rnd(-40,40)*dpr,cy:(a.y+b.y)/2+rnd(-40,40)*dpr,w:0});});
+    });
+    pulses=[];
+  }
+  build();addEventListener('resize',build);
+  const hero=cv.parentElement;
+  hero.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();mouse.x=(e.clientX-r.left)*dpr;mouse.y=(e.clientY-r.top)*dpr});
+  hero.addEventListener('mouseleave',()=>{mouse.x=mouse.y=-1e4});
+  hero.addEventListener('click',e=>{const r=cv.getBoundingClientRect();fireNear((e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr,90*dpr,true)});
+  hero.addEventListener('touchstart',e=>{const r=cv.getBoundingClientRect(),tt=e.touches[0];fireNear((tt.clientX-r.left)*dpr,(tt.clientY-r.top)*dpr,90*dpr,true)},{passive:true});
+  function fire(i,depth){
+    const n=neurons[i];if(t-n.last<40)return;n.last=t;n.act=1;
+    edges.forEach((e,ei)=>{if(e.a===i||e.b===i){pulses.push({e:ei,from:e.a===i?'a':'b',p:0,depth});}});
+  }
+  function fireNear(x,y,rad,force){neurons.forEach((n,i)=>{if(Math.hypot(n.x-x,n.y-y)<rad&&(force||Math.random()<.35))fire(i,0)})}
+  const col=()=>'#FF6C0C';
+  function bez(e,s){const A=neurons[e.a],B=neurons[e.b],u=1-s;
+    return{x:u*u*A.x+2*u*s*e.cx+s*s*B.x,y:u*u*A.y+2*u*s*e.cy+s*s*B.y}}
+  function frame(){
+    t++;ctx.clearRect(0,0,W,H);const c=col(),base=.28;
+    // gentle drift + cursor attraction (neurons lean toward the cursor like growth cones)
+    neurons.forEach(n=>{
+      n.ox=Math.sin(t*.01*n.sp+n.ph)*3*dpr;n.oy=Math.cos(t*.013*n.sp+n.ph)*3*dpr;
+      const dx=mouse.x-n.x,dy=mouse.y-n.y,d=Math.hypot(dx,dy),R=180*dpr;
+      if(d<R){const k=(1-d/R)*10*dpr;n.ox+=dx/d*k;n.oy+=dy/d*k;if(d<40*dpr&&Math.random()<.02)fire(neurons.indexOf(n),0)}
+      n.act*=.92;
+    });
+    // occasional spontaneous firing so it never looks dead
+    if(Math.random()<.01)fire(Math.floor(Math.random()*neurons.length),0);
+    // edges (axons)
+    ctx.lineWidth=1*dpr;
+    edges.forEach(e=>{
+      const A=neurons[e.a],B=neurons[e.b];e.w*=.95;
+      ctx.strokeStyle=c;ctx.globalAlpha=base*.55+e.w*.25;
+      ctx.beginPath();ctx.moveTo(A.x+A.ox,A.y+A.oy);ctx.quadraticCurveTo(e.cx,e.cy,B.x+B.ox,B.y+B.oy);ctx.stroke();
+    });
+    // pulses (action potentials)
+    for(let i=pulses.length-1;i>=0;i--){
+      const p=pulses[i],e=edges[p.e];p.p+=.022;e.w=Math.max(e.w,1-p.p*.4);
+      const s=p.from==='a'?p.p:1-p.p,q=bez(e,s);
+      ctx.globalAlpha=.55;ctx.fillStyle=c;ctx.shadowColor=c;ctx.shadowBlur=5*dpr;
+      ctx.beginPath();ctx.arc(q.x,q.y,1.8*dpr,0,7);ctx.fill();ctx.shadowBlur=0;
+      if(p.p>=1){pulses.splice(i,1);const tgt=p.from==='a'?e.b:e.a;if(p.depth<2&&Math.random()<.4)fire(tgt,p.depth+1);else neurons[tgt].act=Math.max(neurons[tgt].act,.6)}
+    }
+    // somas
+    neurons.forEach(n=>{
+      const x=n.x+n.ox,y=n.y+n.oy;
+      if(n.act>.05){ctx.globalAlpha=n.act*.12;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,n.r+7*dpr*n.act,0,7);ctx.fill()}
+      ctx.globalAlpha=base*1.6+n.act*.3;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,n.r+n.act*1*dpr,0,7);ctx.fill();
+      ctx.globalAlpha=.9;ctx.fillStyle='#FAF7F2';ctx.beginPath();ctx.arc(x,y,n.r*.4,0,7);ctx.fill();
+    });
+    ctx.globalAlpha=1;
+    if(!reduce)requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
